@@ -1,0 +1,13 @@
+# ===== SENARYO 1: ROUND ROBIN ZAMANLAMA =====
+# Page fault beklemesini kapatıyoruz ki sadece Round Robin'in kendisini görelim.
+pfdelay 0
+quantum 3
+create A 5
+create B 3
+create C 4
+ps
+# Herkes bitene kadar çalıştır. Quantum dolunca işlemin kuyruğun sonuna gittiğine dikkat edin.
+run
+ps
+stats
+# Aynı senaryoyu 'quantum 1' ve 'quantum 10' ile tekrar çalıştırıp ortalamaları karşılaştırın.

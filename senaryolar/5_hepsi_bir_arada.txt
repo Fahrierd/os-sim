@@ -1,0 +1,21 @@
+# ===== SENARYO 5: BÜTÜN BİLEŞENLER BİRLİKTE =====
+# Round Robin + page fault beklemesi + kaynak bekleyen işlem + dosya + metrikler
+quantum 2
+pfdelay 2
+memalgo lru
+create Derleyici 6 3
+create Editor 4 2
+create Yazdirici 3 1
+# Yazdırıcı yazıcıyı alır, Editör de yazıcı ister → Editör WAITING(KAYNAK)
+request 3 YAZICI 1
+request 2 YAZICI 1
+ps
+run 6
+ps
+# O an fiziksel bellekte hangi sayfalar var?
+mem
+# Yazdırıcı işini bitirince yazıcı serbest kalır ve Editör kendiliğinden uyanır
+run
+write rapor.txt Tum islemler tamamlandi.
+cat rapor.txt
+stats

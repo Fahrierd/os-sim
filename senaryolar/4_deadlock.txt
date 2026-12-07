@@ -1,0 +1,22 @@
+# ===== SENARYO 4: KAYNAK TAHSİSİ VE DEADLOCK =====
+res
+pfdelay 0
+create P 6
+create Q 6
+create R 3
+# P yazıcıyı, Q tarayıcıyı alıyor
+request 1 YAZICI 1
+request 2 TARAYICI 1
+# Şimdi çapraz istek: P tarayıcıyı, Q yazıcıyı istiyor → ikisi de bekler
+request 1 TARAYICI 1
+request 2 YAZICI 1
+res
+# R kaynak kullanmıyor, o biter; ama P ve Q sonsuza kadar bekler
+run
+ps
+deadlock
+# Kurban seçip deadlock'u çöz
+recover
+res
+run
+stats

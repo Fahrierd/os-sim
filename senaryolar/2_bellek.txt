@@ -1,0 +1,46 @@
+# ===== SENARYO 2: 32-BIT SAYFALAMA, PAGE FAULT, SAYFA DEĞİŞTİRME, SWAP =====
+memalgo fifo
+create A 6 2
+# A'nın kodu 0x00400000'dan başlıyor ama henüz bellekte değil (demand paging):
+translate 1 0x00400000
+# A'ya 10000 bayt ayır → 3 sayfa (4096'nın katlarına yukarı yuvarlanır)
+alloc 1 10000
+# Ayrılan yere yaz: ilk erişim olduğu için PAGE FAULT olacak, sayfa çerçeve 0'a yüklenecek
+memwrite 1 0x10000010 42
+translate 1 0x10000010
+memread 1 0x10000010
+# İşleme ait olmayan bir adres → segmentation fault
+translate 1 0x20000000
+memread 1 0x20000000
+mem 1
+# ---- Belleği dolduralım: B işlemine 15 sayfa ayırıp her sayfaya birer bayt yazıyoruz ----
+create B 4 2
+alloc 2 60000
+memwrite 2 0x10000000 1
+memwrite 2 0x10001000 2
+memwrite 2 0x10002000 3
+memwrite 2 0x10003000 4
+memwrite 2 0x10004000 5
+memwrite 2 0x10005000 6
+memwrite 2 0x10006000 7
+memwrite 2 0x10007000 8
+memwrite 2 0x10008000 9
+memwrite 2 0x10009000 10
+memwrite 2 0x1000A000 11
+memwrite 2 0x1000B000 12
+memwrite 2 0x1000C000 13
+memwrite 2 0x1000D000 14
+memwrite 2 0x1000E000 15
+# 16 çerçevenin hepsi doldu:
+mem
+# A yeni bir sayfaya dokunuyor → boş çerçeve yok → FIFO en eskiyi (A'nın 42 yazdığımız
+# sayfasını) atar. O sayfa 'dirty' olduğu için önce swap'a kaydedilir.
+memread 1 0x10001000
+mem 1
+# 42'yi tekrar okuyalım: sayfa swap'tan geri yüklenir, değer kaybolmamış olmalı
+memread 1 0x10000010
+mem
+# Şimdi işlemleri çalıştıralım: kod sayfaları da yüklendikçe yeni sayfa atmaları olacak
+run
+stats
+# Deneme: aynı senaryoyu en başta 'memalgo lru' ile çalıştırıp farkı inceleyin.

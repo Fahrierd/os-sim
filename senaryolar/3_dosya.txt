@@ -1,0 +1,20 @@
+# ===== SENARYO 3: DOSYA SİSTEMİ =====
+pwd
+mkdir belgeler
+mkdir proje
+cd belgeler
+pwd
+write notlar.txt Isletim sistemleri projesi: Round Robin, sayfalama, dosya sistemi, deadlock.
+append notlar.txt Ekip 5 kisi.
+cat notlar.txt
+touch bos.txt
+ls
+cd ..
+ls
+df
+cd belgeler
+rm bos.txt
+ls
+cd /
+# Dolu klasör silinemez:
+rm belgeler
