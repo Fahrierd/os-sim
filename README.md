@@ -57,25 +57,17 @@ Komut satırından yönetilen, C ile yazılmış bir işletim sistemi simülatö
    Sonra konsolda: `source senaryolar/1_round_robin.txt`
 3. (İsteğe bağlı) Program açılır açılmaz bir senaryo çalışsın istiyorsanız: Edit Scheme → Run → **Arguments** → "Arguments Passed On Launch" kısmına `senaryolar/5_hepsi_bir_arada.txt` ekleyin.
 
-### Xcode kullanmayan ekip arkadaşları için (Windows/WSL/Linux/Terminal)
+### Projeyi GitHub'dan almak
 
-Proje klasöründe `Makefile` adında bir dosya oluşturup içine şunu yazın (girintiler TAB olmalı):
-
-```make
-CFLAGS = -Wall -Wextra -std=c11 -g
-SRC    = $(wildcard os-sim/*.c)
-
-ossim: $(SRC) $(wildcard os-sim/*.h)
-	$(CC) $(CFLAGS) -o $@ $(SRC)
-
-debug:
-	$(CC) $(CFLAGS) -fsanitize=address,undefined -o ossim $(SRC)
-
-clean:
-	rm -f ossim
-```
-
-Sonra `make` ve `./ossim senaryolar/1_round_robin.txt`.
+- **Mac + Xcode:** Xcode'un açılış ekranında **Clone…** butonuna basın, `https://github.com/Fahrierd/os-sim` adresini yapıştırın. Sonra `os-sim.xcodeproj` açılır.
+- **Terminal (Mac/Linux/WSL):**
+  ```
+  git clone https://github.com/Fahrierd/os-sim.git
+  cd os-sim
+  make
+  ./ossim senaryolar/1_round_robin.txt
+  ```
+- **Windows:** WSL (Ubuntu) kurup yukarıdaki terminal komutlarını kullanın. `make debug` bellek hatalarını yakalayan sürümü derler.
 
 ## 4. Komutlar
 
